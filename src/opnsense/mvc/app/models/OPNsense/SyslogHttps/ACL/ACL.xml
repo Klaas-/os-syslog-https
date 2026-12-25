@@ -1,0 +1,9 @@
+<acl>
+    <page-system-settings-logging-https>
+        <name>System: Settings: Logging (HTTPS)</name>
+        <patterns>
+            <pattern>ui/syslog_https</pattern>
+            <pattern>api/syslog_https/*</pattern>
+        </patterns>
+    </page-system-settings-logging-https>
+</acl>

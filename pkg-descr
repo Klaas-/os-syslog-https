@@ -1,0 +1,17 @@
+Sends the system logs to a server that accepts JSON lines over HTTPS, such as
+VictoriaLogs, instead of the syslog protocol. The connection is encrypted, the
+server's certificate is verified and a token can be used for authentication.
+
+Uses the syslog-ng that comes with the system; messages are kept on disk while
+the server cannot be reached.
+
+Plugin Changelog
+================
+
+1.1
+
+* Add a button that sends a test message
+
+1.0
+
+* Initial version

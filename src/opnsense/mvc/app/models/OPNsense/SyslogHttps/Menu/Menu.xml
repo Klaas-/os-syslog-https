@@ -1,0 +1,7 @@
+<menu>
+    <System>
+        <Settings>
+            <LoggingHttps VisibleName="Logging (HTTPS)" url="/ui/syslog_https"/>
+        </Settings>
+    </System>
+</menu>

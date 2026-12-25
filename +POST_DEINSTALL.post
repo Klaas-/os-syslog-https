@@ -1,0 +1,2 @@
+rm -f /usr/local/etc/syslog-ng.conf.d/syslog-ng-https.conf /usr/local/etc/syslog-https-test.conf
+if [ -f /usr/local/sbin/configctl ]; then echo -n "Reloading syslog: "; /usr/local/sbin/configctl syslog restart; fi

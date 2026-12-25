@@ -1,0 +1,33 @@
+<form>
+    <field>
+        <id>sysloghttps.general.enabled</id>
+        <label>Enabled</label>
+        <type>checkbox</type>
+        <help>Send the system logs to the server below, in addition to all other log destinations.</help>
+    </field>
+    <field>
+        <id>sysloghttps.general.url</id>
+        <label>URL</label>
+        <type>text</type>
+        <hint>https://logs.example.com/insert/jsonline?_stream_fields=hostname,app_name&amp;_msg_field=message&amp;_time_field=timestamp</hint>
+        <help>Receives one JSON object per line with the fields timestamp, hostname, app_name, proc_id, facility, severity and message. The certificate of the server must be trusted by this firewall, see System: Trust.</help>
+    </field>
+    <field>
+        <id>sysloghttps.general.token</id>
+        <label>Token</label>
+        <type>password</type>
+        <help>Sent as "Authorization: Bearer". A saved token is not shown; leave this empty to keep it.</help>
+    </field>
+    <field>
+        <id>sysloghttps.general.program</id>
+        <label>Applications</label>
+        <type>select_multiple</type>
+        <help>Choose which applications should be sent, omit to select all.</help>
+    </field>
+    <field>
+        <id>sysloghttps.general.level</id>
+        <label>Levels</label>
+        <type>select_multiple</type>
+        <help>Choose which levels to include, omit to select all.</help>
+    </field>
+</form>

@@ -1,0 +1,41 @@
+<model>
+    <mount>//OPNsense/SyslogHttps</mount>
+    <version>1.0.0</version>
+    <description>Send system logs over HTTPS</description>
+    <items>
+        <general>
+            <enabled type="BooleanField">
+                <Default>0</Default>
+                <Required>Y</Required>
+            </enabled>
+            <!-- URL and token end up in quoted strings of syslog-ng.conf: no quotes, spaces, "$", "`" or "\" -->
+            <url type="TextField">
+                <Mask>/^https:\/\/[a-zA-Z0-9.\-_\[\]:]+(\/[a-zA-Z0-9.\-_~\/?&amp;=%,:@+]*)?$/D</Mask>
+                <ValidationMessage>Enter a URL starting with https://, without spaces, quotes or other special characters.</ValidationMessage>
+            </url>
+            <token type="UpdateOnlyTextField">
+                <Mask>/^[a-zA-Z0-9.\-_~+\/=]+$/D</Mask>
+                <ValidationMessage>Only letters, digits and . - _ ~ + / = are allowed in a token.</ValidationMessage>
+            </token>
+            <program type="JsonKeyValueStoreField">
+                <Multiple>Y</Multiple>
+                <ConfigdPopulateAct>syslog list applications</ConfigdPopulateAct>
+                <SortByValue>Y</SortByValue>
+                <ValidationMessage>Invalid source application.</ValidationMessage>
+            </program>
+            <level type="OptionField">
+                <Multiple>Y</Multiple>
+                <OptionValues>
+                    <debug/>
+                    <info/>
+                    <notice/>
+                    <warn/>
+                    <err>error</err>
+                    <crit>critical</crit>
+                    <alert/>
+                    <emerg>emergency</emerg>
+                </OptionValues>
+            </level>
+        </general>
+    </items>
+</model>

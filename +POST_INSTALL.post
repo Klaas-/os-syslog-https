@@ -1,0 +1,1 @@
+if [ -f /usr/local/sbin/configctl ]; then echo -n "Applying the logging configuration: "; /usr/local/sbin/configctl syslog_https apply; fi

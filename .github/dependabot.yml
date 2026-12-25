@@ -1,0 +1,12 @@
+# Opens pull requests for new versions of the actions in .github/workflows.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7          # let others find broken or malicious releases
+    groups:
+      actions:
+        patterns: ["*"]

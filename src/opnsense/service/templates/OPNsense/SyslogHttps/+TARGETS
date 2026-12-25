@@ -1,0 +1,2 @@
+syslog-ng-https.conf:/usr/local/etc/syslog-ng.conf.d/syslog-ng-https.conf::600
+syslog-https-test.conf:/usr/local/etc/syslog-https-test.conf::600
