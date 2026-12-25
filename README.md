@@ -81,6 +81,10 @@ workflow run as `package`. To publish a release, raise `PLUGIN_VERSION` in the
     git tag v1.1
     git push origin main v1.1
 
-To build it yourself, run `.github/build.sh` as root on FreeBSD. Don't do that
-on a firewall in use: installing the build tools can upgrade single packages and
-break others.
+To build it yourself, run `.github/freebsd-build.sh` on Linux; it starts a
+FreeBSD VM for the build, as the workflow does. On FreeBSD, run
+`.github/build.sh` as root. Don't build on a firewall in use: installing the
+build tools can upgrade single packages and break others.
+
+Dependabot updates the actions, but not the FreeBSD version in
+`.github/freebsd-build.sh` and the OPNsense branch in `.github/build.sh`.

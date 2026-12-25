@@ -1,6 +1,6 @@
 #!/bin/sh
 # Checks and builds the package into work/pkg. Runs as root on plain FreeBSD
-# with git, libxml2 and php; needs no OPNsense, only its build framework.
+# with git-tiny, libxml2 and php; needs no OPNsense, only its build framework.
 set -e
 
 # Raise with each major OPNsense version.
