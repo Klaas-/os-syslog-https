@@ -61,6 +61,19 @@ Any server works that accepts one JSON object per line, with these fields:
 {"timestamp":"2026-01-31T12:00:00.123+00:00","hostname":"fw.example.com","app_name":"sshd","proc_id":"4711","facility":"auth","severity":"info","message":"..."}
 ```
 
+## In OPNsense's plugin list
+
+System > Firmware > Plugins shows this plugin, but treats it differently from one
+installed there, because it doesn't come from a package repository:
+
+- **"Sorry, plugin details are currently not available":** OPNsense reads the
+  details only from package repositories, not from the installed package, so the
+  plugin can't provide them. In a shell, `pkg info os-syslog-https` shows them;
+  the text is also in [pkg-descr](pkg-descr).
+- **"misconfigured":** the plugin isn't in OPNsense's own list of plugins, because
+  `pkg add` doesn't enter it there. It works anyway.
+- **"orphaned":** it is in that list, but no repository offers it.
+
 ## Update and remove
 
 OPNsense doesn't update this plugin. To install a newer version, download it as
